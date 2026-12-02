@@ -139,6 +139,6 @@ Can the user:
 2. Confirm `.env` is in `.gitignore` and no secrets are in git history?
 3. Describe the rotation process without consulting notes?
 
-Also: mark on `architecture/city-map.md` where each secret lives. Every one should be in the office, none on the street.
+Also: mark on `architecture/city-map.md` (in their second brain) where each key lives. Every secret key belongs in the office. Only keys made to be public (like a Supabase anon key, Firebase config or Stripe publishable key) may be on the street.
 
 If yes, mark Secrets & Credentials complete in `progress.md` and move to [[14-cost-runaway]].

@@ -153,4 +153,6 @@ Can the user:
 2. Describe what "parameterised query" means without mentioning syntax?
 3. Describe the three jobs every input must pass through?
 
+Also: make sure every entry point in `security/input-inventory.md` appears as a window on `architecture/city-map.md`.
+
 If yes, mark Trust Boundaries complete in `progress.md` and move to [[13-secrets]].

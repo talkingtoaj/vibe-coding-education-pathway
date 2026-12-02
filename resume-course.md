@@ -41,7 +41,7 @@ If they don't have a second brain yet, they're a brand-new user — switch to [[
 2. **Read `context.md`** for the user's background, project, and constraints. Use this to personalize analogies and recommendations.
 
 3. **Summarize for the user.** Example:
-   > "Welcome back! Last time we completed Stage 3 (Spec Writing) and were about to start Stage 4: Comprehension Debt. Your project is a recipe tracker, and your current feature is 'add a new recipe.' Does that sound right?"
+   > "Welcome back! Last time we completed Stage 3 (Spec Writing) and were about to start Stage 3b: The City Map. Your project is a recipe tracker, and your current feature is 'add a new recipe.' Does that sound right?"
 
 4. **Ask if anything changed.**
    - "Has anything about your project or goals changed since last time?"

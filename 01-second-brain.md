@@ -141,6 +141,10 @@ Current stage: Setup / Interview complete
   - [ ] Phase 1: Understand
   - [ ] Phase 2: Contextualize
   - [ ] Phase 3: Apply
+- [ ] The City Map
+  - [ ] Phase 1: Understand
+  - [ ] Phase 2: Contextualize
+  - [ ] Phase 3: Apply
 - [ ] Comprehension Debt
   - [ ] Phase 1: Understand
   - [ ] Phase 2: Contextualize

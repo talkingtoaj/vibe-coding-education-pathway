@@ -1,6 +1,6 @@
 # The City Map
 
-> **Purpose:** Give the learner a simple map of any web app: what runs where, who can see it, and where data lives. This is the picture lessons 6, 7, 12 and 13 build on. It also starts a map of THEIR app that they keep adding to through the course.
+> **Purpose:** Give the learner a simple map of any web app: what runs where, who can see it, and where data lives. This is the picture lessons 6, 7, 7b, 12 and 13 build on. It also starts a map of THEIR app that they keep adding to through the course.
 >
 > **Understand:** Tutor mode. Three places (front end, back end, database) and the window between them (API).
 > **Contextualize:** Coach mode. Place each part of THEIR app (built or planned) on the map.
@@ -27,9 +27,9 @@ Announce to the user:
 
 <!-- Sources: Tea app breach, July 2025 (widely reported, e.g. 404 Media, BBC). Lovable/Supabase row-level security issue, 2025, CVE-2025-48757. -->
 
-> In July 2025 a popular dating-safety app called Tea had a data leak. Its photo storage, including selfies and ID photos people sent to prove who they were, had been left open. Anyone who found the address could download them, and tens of thousands of images spread online.
+> In July 2025 a popular dating-safety app called Tea had a data leak. Its photo storage (a Firebase storage bucket, so a shortcut to the records room), including selfies and ID photos people sent to prove who they were, had been left open. Anyone who found the address could download them, and tens of thousands of images spread online.
 >
-> In 2025 a security researcher looked at apps made with a popular AI app builder. Many of them let the browser talk straight to the database, and many had never switched on the rules that say who may read which rows. With a little effort, a stranger could read other users' names, emails and more.
+> In 2025 a security researcher looked at apps made with a popular AI app builder. They all let the browser talk straight to the database, and more than 170 of them had missing or weak rules about who may read which records. With a little effort, a stranger could read other users' names, emails and more.
 >
 > In both cases the app *looked* fine on screen. The problem was in a part of the map the builder never looked at.
 
@@ -46,7 +46,7 @@ Every web app is a small town with three places:
 
 - **The street (front end):** what runs in the user's browser or phone: buttons, pages, forms. **Everyone can see the street.** Anything on it (code, keys, prices, hidden fields) can be read and changed by anyone who knows how to look.
 - **The office (back end):** code that runs on a server you control. Users can't see inside. This is where rules are checked: "is this person logged in?", "is this the right price?", "can they see this record?"
-- **The records room (database):** where data is kept for the long term (lesson 6 goes deeper). Only the office should hold the key.
+- **The records room (database):** where data is kept for the long term, in lists of records (a list of members, a list of bookings). Lesson 6 goes deeper. Only the office should hold the key.
 - **The service window (API):** the counter between the street and the office. The street hands in a request; the office decides what to hand back. The office must check every request, because anyone can walk up to the window, not just your own app.
 
 ### Three Sentences This Unlocks
@@ -57,7 +57,7 @@ Every web app is a small town with three places:
 
 ### The Shortcut Trap (very common for vibe coders)
 
-Some tools (Supabase, Firebase and others) let the street talk **straight to the records room**, with no office in between. This is fast and fine, *if* the records room has its own guard: rules that say who can read and change each row. In Supabase these are called **row-level security** policies; in Firebase they're **security rules**. The key the browser carries is public on purpose. **Without those rules, that public key opens everything.**
+Some tools (Supabase, Firebase and others) let the street talk **straight to the records room**, with no office in between. This is fast and fine, *if* the records room has its own guard: rules that say who can read and change each record. In Supabase these are called **row-level security** policies; in Firebase they're **security rules**. The key the browser carries is public on purpose. **Without those rules, that public key opens everything.**
 
 ### Guided Start (to prevent learner stall)
 
@@ -96,7 +96,7 @@ Start their map in `architecture/city-map.md`:
 STREET (front end, everyone can see): sign-up form, booking page, ...
 OFFICE (back end, private): checks login, checks price, ...
 RECORDS ROOM (database): members, bookings, ...
-WINDOWS (API): POST /bookings, GET /my-bookings, ...
+WINDOWS (API): "save a booking", "show my bookings", ...
 SHORTCUTS (street talks to records room directly): none / [list]
 ```
 
@@ -116,22 +116,24 @@ Have them ask their **implementation agent**:
 
 The AI can draw a map that looks right but isn't. Check two or three arrows against the real app:
 
-1. Open the app in Chrome or Edge. Right-click, choose **Inspect**, then the **Network** tab. Use one feature. Each line that appears is a trip to a service window. Does it match an arrow on the map?
-2. For one rule that matters (a price, a limit, "only my own bookings"), ask the builder: *"Give me a way to send a request with a changed value straight to the back end, on my test copy, so I can see the server refuse it."* Run it. The server should say no.
-3. If they use a shortcut (Supabase, Firebase): ask the builder to list every table or collection, and show the rule that protects each one. Any table with no rule is an open door.
+**If nothing is built yet:** write down which two or three arrows you *will* check, note "City Map check: after lesson 5" in `progress.md`, and come back to this step once something runs.
+
+1. Open the app in Chrome or Edge (Firefox and Safari have the same thing, under slightly different names). Right-click, choose **Inspect**, then the **Network** tab. Use one feature. Each line that appears is a trip to a service window. Does it match an arrow on the map?
+2. For one rule that matters (a price, a limit, "only my own bookings"), ask the builder: *"Give me a way to send a request with a changed value straight to the back end, on my own computer (never the live app), so I can see the server refuse it."* Run it. The server should say no.
+3. If they use a shortcut (Supabase, Firebase): ask the builder to list every list of records in the database (Supabase calls them tables, Firebase calls them collections), and show the rule that protects each one. Any list with no rule is an open door.
 
 Fix anything that doesn't match, then update `architecture/city-map.md`.
 
 ### Exercise 2: The Boring Defaults Card
 
-AI builders love to add extra buildings: separate services, extra databases, queues and caches. Each one is more to secure and more to break. Have them add this card to a file at the top of their **project** called `CLAUDE.md` or `AGENTS.md` (whichever their builder reads; create it if it doesn't exist yet). It holds standing rules for their builder AI. Lesson 9 adds more to it later.
+AI builders love to add extra buildings: separate small apps that talk to each other ("microservices"), extra databases, and other add-ons. Each one is more to secure and more to break. Have them add this card to a file at the top of their **project** called `CLAUDE.md` or `AGENTS.md` (whichever their builder reads; create it if it doesn't exist yet). It holds standing rules for their builder AI. Lesson 9 adds more to it later.
 
 ```
 ## Boring defaults
 - One app, one database, one host.
 - Rules are checked on the server, never only in the browser.
-- No extra services, queues, caches or microservices unless I can name the problem they solve.
-- If the browser talks to the database directly, every table needs a security rule.
+- No extra services, databases or add-ons unless I can name the problem they solve.
+- If the browser talks to the database directly, every list of records needs a security rule.
 ```
 
 ### When NOT to Add More
@@ -161,7 +163,7 @@ Can the user:
 1. Point to one thing in their app that runs on the street, and one that runs in the office?
 2. Explain why a price or permission check in the browser alone is not safe?
 3. Say whether their app uses a shortcut to the database, and how it is guarded?
-4. Show they checked at least two arrows on their map against the real app?
+4. Show they checked at least two arrows on their map against the real app (or, if nothing runs yet, which arrows they will check after lesson 5)?
 5. Show their boring defaults card?
 
 If yes, mark City Map complete in `progress.md` and move to [[04-comprehension-debt]].

@@ -17,7 +17,7 @@ Most teaching lessons use this shape, in this order (a few, like 01, 10 and 14, 
 3. `## What They Should Write`: notes for the learner's second brain
 4. `## Gate`: yes/no checks, ending with a link to the next lesson, like `[[10-goat-app]]`
 
-Adding or renumbering a lesson? Also update the table in `AGENTS.md` and the list in `README.md`.
+Adding or renumbering a lesson? Also update the table in `AGENTS.md`, the list in `README.md`, and the `progress.md` template in `01-second-brain.md`.
 
 ## Links
 
