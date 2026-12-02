@@ -74,6 +74,7 @@ Never proceed past these without explicit user acknowledgment:
 | Hosting research | `hosting-options.md` |
 | Git & Safety | `02-git-safety.md` |
 | Spec Writing | `03-spec-writing.md` |
+| The City Map (front end, back end, database) | `03b-city-map.md` |
 | Comprehension Debt | `04-comprehension-debt.md` |
 | Testing | `05-testing.md` |
 | Persistent Storage | `06-persistent-storage.md` |

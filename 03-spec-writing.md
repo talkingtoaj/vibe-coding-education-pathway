@@ -159,4 +159,4 @@ Can the user:
 3. Identify at least three ways their spec could fail after the angry agent review?
 4. Name at least one security question their spec should answer?
 
-If yes, mark Spec Writing complete in `progress.md` and move to [[04-comprehension-debt]].
+If yes, mark Spec Writing complete in `progress.md` and move to [[03b-city-map]].
