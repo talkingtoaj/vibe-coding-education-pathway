@@ -51,6 +51,9 @@ Announce to the user:
   2. **Sanitize** — strip or escape anything that could be interpreted as code
   3. **Authorize** — even if valid and clean, is *this user* allowed to do *this thing* with *this data*?
 
+- **Things that arrive twice:** people double-click, phones lose signal and retry, and outside services resend messages. Anything that sends an email, charges money or creates a record must be **safe to run twice**: the second time, it notices the job is already done and does nothing.
+- **Messages from outside services (webhooks):** when a payment service or email service tells your app "this payment succeeded", that message arrives at a public window anyone can knock on. A **webhook** must be checked to prove it really came from that service (they provide a signing secret for exactly this), or anyone can send a fake "payment succeeded".
+
 ### Guided Start (to prevent learner stall)
 
 At the start of Understand, give a short orientation:
@@ -60,7 +63,8 @@ At the start of Understand, give a short orientation:
 > 2. The basic idea of SQL injection and XSS
 > 3. Why upload handling is a security boundary
 > 4. The validate → sanitize → authorize sequence
-> 5. Why frontend checks alone do not secure an app"
+> 5. Why frontend checks alone do not secure an app
+> 6. Why some actions must be safe to run twice, and why webhooks must be checked"
 
 If they are unsure what to ask, offer question starters:
 - "Why is all input considered hostile by default?"
@@ -132,6 +136,18 @@ For each: what does the app do? The AI fixes each failure as it's discovered.
 
 Log in as account A. Copy a URL or API endpoint that contains a numeric ID. Log in as account B. Paste the URL. If you see A's data — that's an IDOR failure. Direct the AI to add both server-side ownership filtering (from the multi-tenancy lesson) and input validation.
 
+### Exercise 3: Twice and Fake
+
+Do both on your own computer, or in the payment or email service's test mode. Never on the live app: you could charge a real card twice.
+
+1. **Twice:** pick the one action in their app that would hurt most if it happened twice (a payment, an email, a booking). Have them double-click it quickly, or ask the builder for a way to send the same request twice. Did it happen twice? If yes, give the builder this sentence:
+
+   > "Make this action safe to run twice. If the same request arrives again, recognise it and don't repeat the work."
+
+2. **Fake:** if their app receives webhooks, ask the builder: *"Show me where each incoming webhook is checked with the service's signing secret, and give me a way to send a fake one on my own computer to see it refused."* Run it. A fake message must be refused.
+
+**Stop and get a developer** if money moves through your app and you can't make a test double charge or a fake webhook fail on your own computer.
+
 ### Security Note
 
 Inputs aren't only forms. Data read back from the database was written by someone at some point — that someone might have been malicious. Treat database content as untrusted when displaying it in HTML.
@@ -152,6 +168,7 @@ Can the user:
 1. Name three categories of attack their app was vulnerable to before this lesson?
 2. Describe what "parameterised query" means without mentioning syntax?
 3. Describe the three jobs every input must pass through?
+4. Say what "safe to run twice" means, and why a webhook must be checked?
 
 Also: make sure every entry point in `security/input-inventory.md` appears as a window on `architecture/city-map.md`.
 
