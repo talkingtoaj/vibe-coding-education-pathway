@@ -19,7 +19,9 @@ ROOT = Path(__file__).resolve().parent.parent
 SECOND_BRAIN = {"progress", "context", "project-spec"}
 
 WIKILINK = re.compile(r"\[\[([^\]|#]+)")
-LESSON_REF = re.compile(r"\b(?:lesson|stage)\s+(\d+)([a-z]?)\b(?:\s*(?:\(|:)\s*([A-Z][^)\n.,\"]*))?", re.IGNORECASE)
+# Only the keyword ignores case: a title must start with a capital letter,
+# so "lesson 9 (they install it)" is not read as a title.
+LESSON_REF = re.compile(r"\b(?i:lesson|stage)\s+(\d+)([a-z]?)\b(?:\s*(?:\(|:)\s*([A-Z][^)\n.,\"]*))?")
 
 
 def lesson_files():
@@ -38,8 +40,14 @@ def heading(f):
     return ""
 
 
-def norm(s):
-    return re.sub(r"[^a-z0-9]+", " ", s.lower()).strip()
+def words(s):
+    return set(re.sub(r"[^a-z0-9]+", " ", s.lower()).split())
+
+
+def title_matches(title, heading_text):
+    """A short title is fine if every word of it is in the lesson's heading."""
+    want = words(title)
+    return bool(want) and want <= words(heading_text)
 
 
 def main():
@@ -59,13 +67,10 @@ def main():
                 if key not in lessons:
                     errors.append(f"{where}: no lesson file for '{num}{letter}'")
                     continue
-                if title:
-                    want = norm(heading(lessons[key]))
-                    got = norm(title)
-                    if got and not (want.startswith(got) or got.startswith(want)):
-                        errors.append(
-                            f"{where}: '{num}{letter} {title.strip()}' but {lessons[key].name} is '{heading(lessons[key])}'"
-                        )
+                if title and not title_matches(title, heading(lessons[key])):
+                    errors.append(
+                        f"{where}: '{num}{letter} {title.strip()}' but {lessons[key].name} is '{heading(lessons[key])}'"
+                    )
     for e in errors:
         print(e)
     if errors:

@@ -10,10 +10,10 @@ This file is for people (and AI agents) **changing the course**. If you are coac
 
 ## Lesson shape
 
-Teaching lessons follow the same parts, in this order:
+Most teaching lessons use this shape, in this order (a few, like 01, 10 and 14, differ):
 
 1. `## Stage Start`: what to tell the learner first
-2. `## Phase 1: Understand`, `## Phase 2: Contextualize`, `## Phase 3: Apply`
+2. `## Phase 1: Understand — [[UCA-teaching.md]]`, then Phase 2: Contextualize and Phase 3: Apply, written the same way
 3. `## What They Should Write`: notes for the learner's second brain
 4. `## Gate`: yes/no checks, ending with a link to the next lesson, like `[[10-goat-app]]`
 
