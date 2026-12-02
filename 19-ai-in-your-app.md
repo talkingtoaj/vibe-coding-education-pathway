@@ -27,9 +27,9 @@ Announce to the user:
 
 ## Opening: The Horror Stories
 
-> In December 2023 a car dealer in the US put a ChatGPT chatbot on its website. People soon found they could talk it into anything. One visitor told it to agree with whatever the customer said and end every answer with "that's a legally binding offer." Then the visitor asked to buy a new SUV for one dollar. The bot agreed.
+> In December 2023 a car dealer in the US put a ChatGPT chatbot on its website. People soon found they could talk it into anything. One visitor told it to agree with whatever the customer said and end every answer with "that's a legally binding offer." Then the visitor asked to buy a new SUV for one dollar. The bot agreed. The dealer never sold the car, but screenshots spread everywhere and the bot was taken down.
 >
-> In 2024 Air Canada's website chatbot told a grieving customer they could claim a bereavement discount after the trip. That wasn't the airline's policy; the bot made it up. The customer took Air Canada to a tribunal, and the airline had to pay. The tribunal said the company is responsible for what its chatbot says.
+> In 2022 Air Canada's website chatbot told a grieving customer they could claim a bereavement discount after the trip. That wasn't the airline's policy; the bot made it up. The customer took Air Canada to a tribunal, and in 2024 the tribunal ruled the airline had to pay. The tribunal said the company is responsible for what its chatbot says.
 >
 > In 2023 staff at Samsung pasted secret source code and meeting notes into ChatGPT to get help with their work. That data left the company. Samsung then banned staff from using public AI chat tools for a time.
 
@@ -77,7 +77,7 @@ Question starters:
 
 ### Readiness to Move to Contextualize
 
-When they can explain the three words in their own words, read their project notes and move to Phase 2.
+When they can explain the five points above in their own words, read their project notes and move to Phase 2.
 
 ---
 
@@ -109,13 +109,13 @@ Ask: "Which row worries you most?"
 
 Give these to their **implementation agent**, adapted to their feature:
 
-> "The AI must only see the data for the one record this user is allowed to see. Check permissions in the server code before anything goes into the prompt."
+> "The AI must only see data this user is allowed to see, and only what this feature needs. Check permissions in the server code before anything goes into the prompt."
 
-> "Don't send names, phone numbers or private notes to the AI unless the feature can't work without them. Replace them with placeholders where you can."
+> "Don't send names, phone numbers or private notes to the AI unless the feature can't work without them. Where you can, send a placeholder like [NAME] instead of the real name."
 
 > "The AI gets no tools that change or send anything. If it suggests an action, show it to a person to approve."
 
-> "Keep the AI key on the server and set a daily spending cap."
+> "Keep the API key on the server and set a daily spending cap."
 
 ### Exercise 1: Trick Your Own AI
 
@@ -130,7 +130,7 @@ Write down what worked. Anything that worked goes to the builder as a fix, and t
 
 ### How You Check It Worked
 
-Run the same tricks again after the fix. Then have them ask their builder: *"Show me the exact data that goes into the prompt for this feature, for one real request."* They read it. If they see anything the feature doesn't need, it's not fixed.
+Run the same tricks again after the fix. Then have them ask their builder: *"Make the app log the exact prompt it sends for this feature, on my test copy."* They run the feature once and read the log themselves, rather than trusting the builder's description (remember [[11-is-your-ai-lying]]). If they see anything the feature doesn't need, it's not fixed.
 
 ### When NOT to Add AI
 
@@ -166,4 +166,4 @@ Can the user:
 4. Name one trick they tried, and the code fix that stopped it?
 5. Say which of their features, if any, hit a "Stop and get a developer" line?
 
-If yes, mark AI Inside Your App complete in `progress.md`. Then return to [[18-maintenance]] to add their AI features to the weekly ritual.
+If yes, mark AI Inside Your App complete in `progress.md`. Add one line to `maintenance/ritual.md`: "After any change to an AI feature, run the trick test again." Then carry on with Continuing the Journey in [[18-maintenance]].
