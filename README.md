@@ -45,6 +45,9 @@ Think of it like directing a film. You don't operate the camera — but you abso
 - **Deployment** — getting your app in front of the world
 - **Sustainable maintenance** — keeping your project healthy over time, and knowing when to stop
 
+**Know your limits** (pick the ones that fit your app):
+- **AI inside your app**: if your app uses AI, what it can leak, how people can trick it, and the limits to set
+
 ## What You Need
 
 1. **An AI coding assistant** — we recommend [Claude Desktop](https://claude.ai/download) (free tier). It runs on your own computer, works offline, and handles long conversations well. Cursor, GitHub Copilot, or similar tools are fine too.
