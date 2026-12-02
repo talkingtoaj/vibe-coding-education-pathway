@@ -114,6 +114,18 @@ Say: "When you're ready to test whether your spec is truly unbreakable, tell me 
 
 ## Phase 3: Apply — [[UCA-teaching.md]]
 
+### The "Grill Me" Habit (before the next spec)
+
+Before they write their next spec, have them paste this into their **implementation agent**:
+
+```
+I want to build [feature]. Before writing anything, interview me about it. Ask one question at a time, and give your recommended answer with each one. Keep going until every part is clear, including what should happen when things go wrong. Then sum up what we agreed.
+```
+
+Being questioned first finds the gaps *before* the spec. The Angry Agent below finds the gaps *after* the build. They want both.
+
+> **For the coach:** Don't mention skills or outside skill packs yet. In lesson 9 they install `grill-me`, a pro version of this habit, and it lands better if they've already felt the value by hand.
+
 ### The Angry Agent Exercise
 
 After their **implementation agent** implements the spec (between sessions or in a separate builder chat — not a substitute for their steering), run this counter-prompt together:

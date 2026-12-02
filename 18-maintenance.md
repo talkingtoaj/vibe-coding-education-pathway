@@ -112,6 +112,8 @@ Have them create a maintenance ritual. It should be simple enough they'll actual
 4. Update `home.md` — is it still accurate?
 5. Write one reflection: what went well, what was hard
 
+**Every few weeks (optional):** if they installed Matt Pocock's skills in lesson 9, add `improve-codebase-architecture` from the same repo. It looks for parts of the code that have become tangled and suggests ways to simplify them, before they turn into the wall described below.
+
 ### Exercise 2: The Honest Review
 
 Have them do a full review of their project. Use a checklist:
@@ -210,5 +212,12 @@ The course is "complete" but the learning isn't. Encourage them to:
 - Teach someone else — teaching is the best test of understanding
 - Contribute to open source — real code, real review, real learning
 - Keep their second brain alive — it's their superpower
+- Grow their skill set. Go back to Matt Pocock's skills (https://github.com/mattpocock/skills) from lesson 9. Four that help once projects get bigger:
+  - `to-tickets`: breaks a plan or spec into small tickets that can be built one at a time, and notes which ones must come first
+  - `wayfinder`: plans a big piece of work, more than one session can hold, as a map of decisions they settle one at a time
+  - `code-review`: checks a change two ways, against the project's own rules and against the spec it was meant to build
+  - `pr`: writes a pull request that shows what changed, proof that it works, and how risky it is to merge
+
+  Like the starter skills, these start when typed (`/to-tickets`, `/wayfinder`). They expect a place to keep tickets, so run `/setup-matt-pocock-skills` once per project first. "Local files" is fine to start with. If they installed with `npx` in lesson 9, run `npx skills@latest add mattpocock/skills` again and pick these four.
 
 They started not knowing how to code. They can now build, test, secure, deploy, and maintain software. That's not nothing. That's everything.

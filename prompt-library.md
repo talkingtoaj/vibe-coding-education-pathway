@@ -12,6 +12,16 @@ Start lesson. Read my progress from progress.md, check the Vibe Coding Education
 
 ---
 
+## Grill Me (before a spec)
+
+```
+I want to build [feature]. Before writing anything, interview me about it. Ask one question at a time, and give your recommended answer with each one. Keep going until every part is clear, including what should happen when things go wrong. Then sum up what we agreed.
+```
+
+Pro version: the `grill-me` skill (lesson 9).
+
+---
+
 ## Get a Spec Review
 
 ```
@@ -47,6 +57,26 @@ Audit my project for these specific risks:
 
 Report findings in order of severity. For each finding, explain what could happen and how to fix it.
 ```
+
+---
+
+## Wait, What?
+
+```
+Wait, what? That didn't make sense to me. Say it again in simple English. Give me a bit of context first, assume I don't code, and use one example from my project. Tell me which words you used that I might not know.
+```
+
+Pro version: the `wait-what` skill (lesson 9).
+
+---
+
+## Red First
+
+```
+Before you build this, add a check for it that fails because the feature isn't there yet. Show me it failing and tell me why it fails. Then build the feature and show me the same check passing.
+```
+
+Pro version: the `tdd` skill (lesson 9).
 
 ---
 

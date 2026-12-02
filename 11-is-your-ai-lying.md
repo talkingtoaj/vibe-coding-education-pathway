@@ -116,6 +116,8 @@ Establish for the project going forward: when adding new behaviour, write the te
 
 This breaks the "ratify the bug" pattern. A test written before the code cannot be written to match broken behaviour.
 
+If they installed the `tdd` skill in lesson 9, this rule is what it does. Have them use it for the next new behaviour instead of retyping the rule.
+
 ### Exercise 3: Verify One Dependency
 
 Pick one AI-generated import or function call. Look it up in the actual library's documentation (or run the code and check). Confirm: does this function exist with the signature the AI claimed?
