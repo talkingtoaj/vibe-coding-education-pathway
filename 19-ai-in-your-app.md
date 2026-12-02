@@ -97,7 +97,7 @@ Build an **AI feature map** together, in `security/ai-feature-map.md`:
 For each row, ask:
 - "Does it see more than it needs for this one job?"
 - "If a stranger tricked it, what's the worst thing it could do or say?"
-- "Is any of this data about people who must stay hidden, or private notes they didn't agree to share?"
+- "Is any of this data about people whose safety depends on staying private, or private notes they didn't agree to share?"
 
 Ask: "Which row worries you most?"
 
