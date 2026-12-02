@@ -167,6 +167,26 @@ Have the user hand this directive to their **implementation agent**:
 
 > "Set up automated daily backups of my database to a separate storage location (different cloud provider or account). Email me when a backup succeeds, and email me LOUDLY when one fails. Write a recovery runbook at `recovery/runbook.md` so I can follow it under pressure."
 
+### Changing Your Data Without Losing It
+
+> **Vibe-coder trap:** A learner added a "status" field to a list of contacts by asking the AI to change the live database directly. The AI moved two weeks of notes into the wrong column. There was no copy from before the change.
+
+Once real people's data is in your app, changing *how* it's stored (adding a field, renaming one, splitting a list in two) is the riskiest everyday job. Five rules:
+
+1. **Two copies of the app:** one on your own computer with made-up data, and the live one. Try every change on the made-up copy first.
+2. **Back up right before any change to how data is stored.** Not last night's backup: a fresh one.
+3. **Changes are written as migrations:** small, numbered steps the AI writes as files and saves in git, so every change is planned, repeatable and visible. Never "just edit the live database".
+4. **Add before you remove.** Add the new field, copy data into it, check it, and only later remove the old one.
+5. **The builder AI never gets the live database password.** It works on your own computer's copy. You run the migration on the live app yourself, after checking it.
+
+The sentence to say:
+
+> "Change the database with a migration file, saved in git. Test it on my local copy first. Never touch the live data directly."
+
+**How you check it worked:** after a migration runs on your local copy, open the app and look at three real-looking records. Are they all still there, in the right places? Only then run it live, right after a fresh backup.
+
+**Stop and get a developer** if a change would delete or merge data that real people depend on and you can't fully test it on a copy first.
+
 **Gate:** if your database vanished right now, what's your time-to-recovery? What's your maximum data loss? Both as actual numbers, not "I don't know."
 
 ---

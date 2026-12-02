@@ -71,6 +71,21 @@ If they are unsure what to ask, offer question starters:
 
 **Money in the safe vs. money in the bank:** The bank takes responsibility off your hands. SSO and payment providers do the same for personal data.
 
+### When Being Found Is the Danger
+
+For most apps, a leak is embarrassing and costly. For some people (abuse survivors, journalists' sources, activists, people at risk in their own country), being found is the danger. If your app holds data about people like this, or *you* need to stay private, the threat isn't a bored teenager. It may be someone with time, money or legal power. Things that give people away:
+
+- **"Unlisted" is not private.** Search engines find pages nobody linked to on purpose. Anything without a login should be treated as public.
+- **Public code.** A public GitHub repo, and the name and email saved in every git commit, can name the builder.
+- **Where it's hosted.** The host's country decides who can demand the data.
+- **Names in the wrong places:** prompts sent to AI services, error logs, analytics tools, screenshots in a bug report.
+- **What you paste into your coding AI.** Pasting real names or real data into an AI chat "to test with" sends it to that company. Use made-up data when building.
+- **Lost or seized phones and laptops.** Is the data on the device, and is the device locked?
+
+Say to the builder: *"Use made-up test data only. Keep real names out of logs, analytics and AI prompts."*
+
+**Stop and get expert help** (a developer, or your organisation's security or data-protection people) before you ship an app holding data about people whose safety depends on staying private. A course can't make that safe on its own.
+
 ### Readiness to Move to Contextualize
 
 When the learner confirms they are ready to move on (and can explain the core concepts in their own words), read their project spec and any forms/database schemas, then move to Phase 2.

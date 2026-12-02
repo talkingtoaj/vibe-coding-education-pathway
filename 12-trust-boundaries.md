@@ -51,6 +51,9 @@ Announce to the user:
   2. **Sanitize** — strip or escape anything that could be interpreted as code
   3. **Authorize** — even if valid and clean, is *this user* allowed to do *this thing* with *this data*?
 
+- **Things that arrive twice:** people double-click, phones lose signal and retry, and outside services resend messages. Anything that sends an email, charges money or creates a record must be **safe to run twice**: the second time, it notices the job is already done and does nothing.
+- **Messages from outside services (webhooks):** when a payment service or email service tells your app "this payment succeeded", that message arrives at a public window anyone can knock on. A **webhook** must be checked to prove it really came from that service (they provide a signing secret for exactly this), or anyone can send a fake "payment succeeded".
+
 ### Guided Start (to prevent learner stall)
 
 At the start of Understand, give a short orientation:
@@ -131,6 +134,14 @@ For each: what does the app do? The AI fixes each failure as it's discovered.
 ### Exercise 2: The IDOR Hunt
 
 Log in as account A. Copy a URL or API endpoint that contains a numeric ID. Log in as account B. Paste the URL. If you see A's data — that's an IDOR failure. Direct the AI to add both server-side ownership filtering (from the multi-tenancy lesson) and input validation.
+
+### Exercise 3: Twice and Fake
+
+1. **Twice:** pick the one action in their app that would hurt most if it happened twice (a payment, an email, a booking). Have them double-click it quickly, or ask the builder for a way to send the same request twice. Did it happen twice? If yes, give the builder this sentence:
+
+   > "Make this action safe to run twice. If the same request arrives again, recognise it and don't repeat the work."
+
+2. **Fake:** if their app receives webhooks, ask the builder: *"Show me where each incoming webhook is checked with the service's signing secret, and give me a way to send a fake one on my own computer to see it refused."* Run it. A fake message must be refused.
 
 ### Security Note
 

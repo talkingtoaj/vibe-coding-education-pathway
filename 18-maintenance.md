@@ -160,6 +160,20 @@ The goal isn't to fix everything. The goal is to prove that maintenance is possi
 
 Ask: "What's the next feature you want? What's the scariest part of building it?" Help them break it into specs and identify what they need to learn first.
 
+### Exercise 5: Who Runs This When I Leave?
+
+People change jobs, move, get busy or get sick. An app that only one person can run dies with their availability, often with other people's data still inside it. Have them write `maintenance/handover.md`:
+
+1. **What the app does and who uses it**, in a few lines
+2. **Every account it depends on** (host, database, domain name, AI provider, code, email), whose email each is on, and who the second admin is. Never write passwords here.
+3. **How to get the data out:** the export steps, tested once
+4. **Where the important notes are:** their second brain, the city map if they have one, the runbooks
+5. **How to shut it down:** tell users, export what they're owed, delete the data (including backups), close the accounts
+
+**How you check it worked:** give `handover.md` to someone else and ask them to log in to one account and find one thing in the notes. Wherever they get stuck, the handover note has a gap.
+
+Add a line to their weekly ritual: "Is `handover.md` still true?"
+
 ### Knowing When You've Hit the Wall
 
 Vibe coding has a real ceiling. This subsection is honest about it.
@@ -190,6 +204,7 @@ Note in `maintenance/inventory.md` if any of the wall signals are present. This 
 - `maintenance/ritual.md` — their weekly maintenance practice
 - `maintenance/inventory.md` — running list of technical and comprehension debt
 - `maintenance/reviews/YYYY-MM-DD.md` — periodic honest reviews
+- `maintenance/handover.md`: everything someone else needs to run, or shut down, the app
 
 ---
 
