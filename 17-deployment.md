@@ -185,4 +185,6 @@ Can the user:
 4. Write a deployment plan with prerequisites, steps, and rollback?
 5. Explain why HTTPS is non-negotiable for anything with user data?
 
+Also: add to `architecture/city-map.md` in their second brain where each part now runs (which host for the app, which for the database).
+
 If yes, mark Deployment complete in `progress.md` and move to [[18-maintenance]].

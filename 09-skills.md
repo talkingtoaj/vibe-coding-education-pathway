@@ -193,6 +193,8 @@ Two skills that directly address these:
 
 Beyond skills, a `CLAUDE.md` / `AGENTS.md` at the project root is the **implementation agent's** persistent memory of the project: conventions, tech stack, security rules, "things the AI keeps getting wrong." It's the difference between starting every session from scratch and starting every session knowing the rules. (That file is **not** the same document as the pathway's course-coach `AGENTS.md` + `UCA-teaching.md` — keep teaching prompts and project build rules separate.)
 
+If they already started a `CLAUDE.md` / `AGENTS.md` with the boring defaults card in [[03b-city-map]], build on it. Keep that card at the top.
+
 Have the user hand this directive to their **implementation agent**:
 
 > "Read my project's existing code and identify three conventions the AI seems to keep forgetting — formatting, error handling, naming, auth pattern, anything. Write me a `CLAUDE.md` (or equivalent for my tool) that names each convention explicitly with one example. Then design two skills for me: a refactor skill that runs once a week to find and merge drifted patterns, and a handover skill that captures the current session's state into a handover doc when context fills up."

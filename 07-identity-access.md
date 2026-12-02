@@ -147,4 +147,6 @@ Can the user:
 3. Document that decision with trigger conditions for revisiting it?
 4. Implement input validation for at least one user input?
 
+Also: mark on `architecture/city-map.md` in their second brain where login is checked. It should be in the office.
+
 If yes, mark Identity & Access complete in `progress.md` and move to [[07b-multi-tenancy]].

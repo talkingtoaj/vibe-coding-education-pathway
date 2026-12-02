@@ -189,4 +189,6 @@ Can the user:
 4. Verify that data survives closing and reopening the app **on their current setup**?
 5. (If the app runs or will run on the internet) Say in plain words **where** user data will survive after an idle period or redeploy — or honestly say "I don't know yet" and name what they will ask their implementation agent to fix next?
 
+Also: update the records room in `architecture/city-map.md` in their second brain (from [[03b-city-map]]) with where their data now lives.
+
 If yes, mark Persistent Storage complete in `progress.md` and move to [[07-identity-access]].

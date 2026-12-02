@@ -147,4 +147,6 @@ Can the user:
 3. Name every table in their project that needs `owner_id` filtering?
 4. Demonstrate that user A cannot access user B's data — by actually trying?
 
+Also: add to `architecture/city-map.md` in their second brain where the "only your own data" rule is checked for each list of records.
+
 If yes, mark Data Ownership & Multi-Tenancy complete in `progress.md` and move to [[08-second-brain-usage]].
