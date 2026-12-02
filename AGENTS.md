@@ -1,5 +1,7 @@
 # Vibe Coding Education Pathway — AI Coach Instructions
 
+> **Editing the course rather than coaching a learner?** Read `CONTRIBUTING.md` instead. This file is the coach's prompt.
+
 > **Read this at the start of every coaching session.** Then read **`UCA-teaching.md`** from the same repo. Do not skip it; stage markdowns assume you follow it.
 
 **Raw URLs (latest):**
