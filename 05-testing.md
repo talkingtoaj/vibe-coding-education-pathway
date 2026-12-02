@@ -136,6 +136,18 @@ Then they give their **implementation agent** something like:
 
 After the implementation agent adds checks, their job is to **read the names and descriptions of the checks** (and spot-check a few) so they truly match the spec — **not** only look at "all green." A check that cannot fail when the app is wrong is not doing its job.
 
+### The "Red First" Habit
+
+For the next small piece of new behaviour, have them ask the **implementation agent** to make a check fail *before* building:
+
+```
+Before you build this, add a check for it that fails because the feature isn't there yet. Show me it failing and tell me why it fails. Then build the feature and show me the same check passing.
+```
+
+A check they saw fail for the right reason is a check they can trust.
+
+> **For the coach:** Lesson 9 introduces `tdd`, a pro skill for this loop, and lesson 11 makes it a rule.
+
 ### Exercise 3: The "Do Not Come Back" Check
 
 Pick a bug they already fixed, or a scenario they never want to lose. Add one line to the spec: "This must stay true after future changes." Have the implementation agent add a check that would fail if the bug returned.

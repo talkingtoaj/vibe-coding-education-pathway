@@ -131,6 +131,18 @@ Pick **one concrete claim** from the diagram or story (for example: "data is sav
 
 Keep this exercise **small**. The habit matters more than perfection.
 
+### The "Wait, What?" Habit (use all the time)
+
+Comprehension debt often starts with one AI answer they nodded along to. Give them a prompt for that moment:
+
+```
+Wait, what? That didn't make sense to me. Say it again in simple English. Give me a bit of context first, assume I don't code, and use one example from my project. Tell me which words you used that I might not know.
+```
+
+Make it normal to use this often. Not understanding an answer is useful information, not a failure.
+
+> **For the coach:** Don't name skill packs yet. In lesson 9 they install `wait-what`, the pro version of this prompt.
+
 ---
 
 ## What They Should Write

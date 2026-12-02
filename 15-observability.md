@@ -119,6 +119,8 @@ Have the user intentionally introduce a bug (an environment variable set wrongly
 
 The user finds a real (or seeded) failure in their app. Hands the error trace to the AI with: *"Figure out what went wrong, write a TDD test that replicates the failure, then fix it."* Watches the AI work. Reviews the new test — the test is the proof the bug won't come back.
 
+If they installed `diagnosing-bugs` in lesson 9, use it here. It first builds a way to make the bug happen on demand, then narrows down the cause, fixes it and adds a test. Have them watch for that first step: a bug you can trigger on demand is a bug you can fix.
+
 ### Exercise 3: The Runbook
 
 Have the user write `runbooks/something-broke.md` — literal steps for "user reports app is broken: do this, then this, then this." Written while calm so it works under stress.
