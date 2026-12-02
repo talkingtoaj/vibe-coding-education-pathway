@@ -189,6 +189,9 @@ Current stage: Setup / Interview complete
   - [ ] Phase 2: Contextualize
   - [ ] Phase 3: Apply
 
+## Know Your Limits (only the ones that fit your app)
+- [ ] AI Inside Your App (only if your app calls an AI model)
+
 ## Current Project Status
 - Project name: [FILL IN]
 - Current feature: [FILL IN]
