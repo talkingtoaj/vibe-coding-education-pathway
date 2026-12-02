@@ -218,6 +218,6 @@ The course is "complete" but the learning isn't. Encourage them to:
   - `code-review`: checks a change two ways, against the project's own rules and against the spec it was meant to build
   - `pr`: writes a pull request that shows what changed, proof that it works, and how risky it is to merge
 
-  These expect a place to keep tickets. Run `/setup-matt-pocock-skills` once per project first. "Local files" is fine to start with.
+  Like the starter skills, these start when typed (`/to-tickets`, `/wayfinder`). They expect a place to keep tickets, so run `/setup-matt-pocock-skills` once per project first. "Local files" is fine to start with. If they installed with `npx` in lesson 9, run `npx skills@latest add mattpocock/skills` again and pick these four.
 
 They started not knowing how to code. They can now build, test, secure, deploy, and maintain software. That's not nothing. That's everything.

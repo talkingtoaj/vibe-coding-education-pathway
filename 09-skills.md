@@ -211,7 +211,7 @@ Matt Pocock, a well-known developer and teacher, shares the skills he uses every
 
 | Skill | What it does | Habit it replaces |
 |---|---|---|
-| `grill-me` | The AI interviews you about a plan, one question at a time, until every part is clear | "Grill me" prompt from lesson 3 |
+| `grill-me` | The AI asks you questions about a plan, in rounds, until every part is clear | "Grill me" prompt from lesson 3 |
 | `wait-what` | When an answer doesn't make sense, the AI says it again in simple English | "Wait, what?" prompt from lesson 4 |
 | `tdd` | The AI writes a failing test first, then makes it pass, one small slice at a time | "Red first" prompt from lesson 5 |
 | `handoff` | Saves where a long session got to, so a fresh session can carry on | The handover skill from Exercise 5 |
@@ -226,17 +226,29 @@ This is also a safety habit: a skill is a set of instructions your AI will follo
 **Step 2: Install.** Pick the line for their tool:
 
 - **Claude Code:** `claude plugin install mattpocock-skills@claude-plugins-official` (installs them all and keeps them updated; a skill only loads when it's needed, so having extra ones is fine)
-- **Cursor and most other tools:** `npx skills@latest add mattpocock/skills -a cursor` (swap `cursor` for their tool, or leave off `-a` to choose). Pick the starter five, plus `grilling`.
-- **Claude Desktop:** on the GitHub page click **Code > Download ZIP** and unzip it. For each starter skill, zip its folder (for example `skills/productivity/grill-me`) and upload it as in Exercise 3. Upload `grilling` too, since `grill-me` needs it.
+- **Cursor and most other tools:** `npx skills@latest add mattpocock/skills -a cursor` (swap `cursor` for their tool, or leave off `-a` to choose). Pick the starter five, plus `grilling`, `codebase-design` and `setup-matt-pocock-skills` (some of the five call these).
+- **Claude Desktop:** on the GitHub page click **Code > Download ZIP** and unzip it. For each starter skill, zip its folder (for example `skills/productivity/grill-me`) and upload it as in Exercise 3. Upload `grilling` and `codebase-design` too, since `grill-me` and `tdd` call them. Matt's skills are already in the right shape. For their *own* skills from Exercises 1 and 2, they first make a folder (for example `brainstorm/`) with a file called `SKILL.md` inside that starts like this:
+
+  ```yaml
+  ---
+  name: brainstorm
+  description: Generate 5 ideas, rank them, recommend one. Use when I say "brainstorm" or "ideas for".
+  ---
+  ```
+
+  Then the rest of their skill goes below it.
 
 If a skill asks them to run `/setup-matt-pocock-skills`, do it. When it asks about an issue tracker, "local files" is the simplest answer. The starter five work without it.
 
 **Step 3: Try each one on their real project.**
 
+Most of these only start when typed, like `/grill-me`. The AI won't start them by itself. In Claude Code they may show up as `/mattpocock-skills:grill-me`. In Claude Desktop, if typing the name doesn't work, try "use the grill-me skill".
+
+
 1. **grill-me** on the next feature, *before* the spec. Afterwards: did it catch anything their lesson 3 spec missed?
 2. **wait-what** the next time any AI answer doesn't land.
 3. **tdd** on one small feature in the builder chat. Watch for red, then green. It will ask them to agree on "seams" (where the tests go). If that word is fuzzy, that's a good moment for `wait-what`.
-4. **handoff** at the end of a long builder session, then start a fresh one with only the handoff doc. Compare with their own handover skill from Exercise 5. Keep whichever works better.
+4. **handoff** at the end of a long builder session, then start a fresh one with only the handoff doc. It saves to a hidden temp folder by default, so have them say where it should go: `/handoff save it in my second brain under handovers/`. Compare with their own handover skill from Exercise 5. Keep whichever works better.
 5. **diagnosing-bugs**: save it for the first real bug. Lesson 15 uses it.
 
 **Step 4: Make them theirs.** Matt says to hack his skills and make them your own. If they change one, copy it into their second brain under a new name first. An installed plugin updates itself and would overwrite their changes.
@@ -249,7 +261,7 @@ If a skill asks them to run `/setup-matt-pocock-skills`, do it. When it asks abo
 - `skills/brainstorm.md` — their brainstorm skill definition
 - `skills/reflect-and-learn.md` — their reflection skill definition
 - `reflections/YYYY-MM-DD-[topic].md` — at least one reflection from testing
-- `skills/borrowed.md` — which pro skills they installed, where from, one line each on when they use it, and anything they changed
+- `skills/borrowed.md`: which pro skills they installed, where from, one line each on when they use it, and anything they changed
 
 ---
 
