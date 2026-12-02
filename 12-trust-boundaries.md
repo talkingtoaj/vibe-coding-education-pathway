@@ -63,7 +63,8 @@ At the start of Understand, give a short orientation:
 > 2. The basic idea of SQL injection and XSS
 > 3. Why upload handling is a security boundary
 > 4. The validate → sanitize → authorize sequence
-> 5. Why frontend checks alone do not secure an app"
+> 5. Why frontend checks alone do not secure an app
+> 6. Why some actions must be safe to run twice, and why webhooks must be checked"
 
 If they are unsure what to ask, offer question starters:
 - "Why is all input considered hostile by default?"
@@ -137,11 +138,15 @@ Log in as account A. Copy a URL or API endpoint that contains a numeric ID. Log 
 
 ### Exercise 3: Twice and Fake
 
+Do both on your own computer, or in the payment or email service's test mode. Never on the live app: you could charge a real card twice.
+
 1. **Twice:** pick the one action in their app that would hurt most if it happened twice (a payment, an email, a booking). Have them double-click it quickly, or ask the builder for a way to send the same request twice. Did it happen twice? If yes, give the builder this sentence:
 
    > "Make this action safe to run twice. If the same request arrives again, recognise it and don't repeat the work."
 
 2. **Fake:** if their app receives webhooks, ask the builder: *"Show me where each incoming webhook is checked with the service's signing secret, and give me a way to send a fake one on my own computer to see it refused."* Run it. A fake message must be refused.
+
+**Stop and get a developer** if money moves through your app and you can't make a test double charge or a fake webhook fail on your own computer.
 
 ### Security Note
 
@@ -163,5 +168,6 @@ Can the user:
 1. Name three categories of attack their app was vulnerable to before this lesson?
 2. Describe what "parameterised query" means without mentioning syntax?
 3. Describe the three jobs every input must pass through?
+4. Say what "safe to run twice" means, and why a webhook must be checked?
 
 If yes, mark Trust Boundaries complete in `progress.md` and move to [[13-secrets]].

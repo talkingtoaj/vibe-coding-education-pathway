@@ -167,12 +167,14 @@ People change jobs, move, get busy or get sick. An app that only one person can 
 1. **What the app does and who uses it**, in a few lines
 2. **Every account it depends on** (host, database, domain name, AI provider, code, email), whose email each is on, and who the second admin is. Never write passwords here.
 3. **How to get the data out:** the export steps, tested once
-4. **Where the important notes are:** their second brain, the city map if they have one, the runbooks
+4. **Where the important notes are:** their second brain, the runbooks
 5. **How to shut it down:** tell users, export what they're owed, delete the data (including backups), close the accounts
 
 **How you check it worked:** give `handover.md` to someone else and ask them to log in to one account and find one thing in the notes. Wherever they get stuck, the handover note has a gap.
 
 Add a line to their weekly ritual: "Is `handover.md` still true?"
+
+**Stop and get a developer** (or move people to a ready-made tool) if nobody else can take the app on and real people still rely on it. Shutting it down well is better than leaving it to rot.
 
 ### Knowing When You've Hit the Wall
 
