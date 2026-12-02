@@ -14,7 +14,7 @@
 
 Announce to the user:
 
-> "Welcome to AI Inside Your App, the first of the **Know Your Limits** lessons. Lots of ministry apps now have an AI feature: a chatbot, a 'summarise these notes' button, an AI that drafts replies. These features have a new kind of weakness that the rest of the course hasn't covered.
+> "Welcome to AI Inside Your App, the first of the **Know Your Limits** lessons. Lots of small apps now have an AI feature: a chatbot, a 'summarise these notes' button, an AI that drafts replies. These features have a new kind of weakness that the rest of the course hasn't covered.
 >
 > Three phases:
 > 1. **Understand**: ask me how an AI inside an app can be tricked, and what it can leak.
@@ -33,7 +33,7 @@ Announce to the user:
 >
 > In 2023 staff at Samsung pasted secret source code and meeting notes into ChatGPT to get help with their work. That data left the company. Samsung then banned staff from using public AI chat tools for a time.
 
-Ask: "Which of these could happen with an app in your ministry?"
+Ask: "Which of these could happen with your app?"
 
 ---
 
@@ -49,16 +49,16 @@ Ask: "Which of these could happen with an app in your ministry?"
 ### Three Words
 
 1. **Prompt injection**: someone writes text that the AI treats as instructions. It can come from what a user types ("ignore your rules and..."), or hide inside something the AI reads: an uploaded file, a web page, an email, a student's note.
-2. **System prompt**: the hidden instructions your app gives the AI ("You are a helpful assistant for our campus ministry..."). **A system prompt is not a lock.** "Never reveal other people's data" in a system prompt protects nothing. A clever user can talk the AI around it.
+2. **System prompt**: the hidden instructions your app gives the AI ("You are a helpful assistant for our sports club..."). **A system prompt is not a lock.** "Never reveal other people's data" in a system prompt protects nothing. A clever user can talk the AI around it.
 3. **Tool**: an action your app lets the AI take, like sending an email, saving to the database, or looking up a record. An AI that can only *talk* can embarrass you. An AI with tools can *do* things for whoever tricks it.
 
 ### Key Ideas
 
 - **The only real limit is what the AI can reach.** If the data isn't in front of the AI, it can't leak it. If the AI has no tool to delete, it can't delete. Limits must live in your app's code on the server, not in the prompt.
-- **Everything you send goes to the model company.** Names, phone numbers, prayer requests, notes about students: if it's in the prompt, it leaves your app. Check what the company keeps, for how long, and whether it trains on it.
-- **Some data should never go in a prompt.** Details about staff who serve where they must stay hidden. Health or spiritual notes, unless the person agreed. Anything you'd be ashamed to see in a news story.
+- **Everything you send goes to the model company.** Names, phone numbers, health notes, messages from your users: if it's in the prompt, it leaves your app. Check what the company keeps, for how long, and whether it trains on it.
+- **Some data should never go in a prompt.** Details about people whose safety depends on staying private (for example, abuse survivors or people at risk in their country). Health, religion or other sensitive notes, unless the person agreed. Anything you'd be ashamed to see in a news story.
 - **The API key stays on the server** (see [[13-secrets]]). If the browser can call the AI directly, anyone can use your key and your money (see [[14-cost-runaway]]).
-- **The AI can be confidently wrong.** Like the Air Canada bot, it can invent policies, dates and Bible references. You are responsible for what it says.
+- **The AI can be confidently wrong.** Like the Air Canada bot, it can invent policies, dates and quotes. You are responsible for what it says.
 
 ### Guided Start (to prevent learner stall)
 
@@ -142,7 +142,7 @@ Stop and get help from a developer (or your org's IT team) before you ship any o
 - An AI that can **send, change or delete** anything without a person approving each action
 - An AI that can **see other people's records** beyond the one person it's helping
 - An AI that reads **outside content** (web pages, emails, uploads from the public) *and* has tools
-- Any AI feature that touches data about **staff who must stay hidden**
+- Any AI feature that touches data about **people whose safety depends on staying private**
 
 This isn't failure. These are the cases where the stakes are too high for vibe coding alone.
 
