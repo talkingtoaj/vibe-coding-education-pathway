@@ -15,8 +15,8 @@ We are now going to interview the user to understand their level, their context 
 
 Help them pick one. Save their choice.
 
-If their idea will be used by the public, or will hold money, health, children's data or data about people whose safety depends on staying private, offer the Know Your Limits lesson [[20-should-this-be-an-app]] now, before building. Most first projects are fine to start straight away.
-
 Once the interview is complete, in the second brain save this fact in `progress.md` and their interview to  `context.md`
+
+If their idea will be used by the public, or will hold money, health, children's data or data about people whose safety depends on staying private, offer the Know Your Limits lesson [[20-should-this-be-an-app]] now, before building. Most first projects are fine to start straight away.
 
 Then read and guide the user through [[hosting-options]]

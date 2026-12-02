@@ -10,6 +10,8 @@
 > - right after the setup interview, if their project idea is used by the public or holds sensitive data
 > - before lesson 7, if they're about to build their own login
 > - after lesson 18, for everyone who hasn't done it yet
+>
+> **If running early** (before they have a host, GitHub or any services): do Phases 1 and 2 and Exercise 1 using `context.md`. Then write "Lesson 20: account check and export test after deployment" in `progress.md`, and come back to Exercise 2, the export test and Gate items 3 and 4 after lesson 17.
 
 ---
 
@@ -30,9 +32,9 @@ Announce to the user:
 
 ## Opening: The Horror Story
 
-<!-- Source: Replit AI agent deleted a live database during a code freeze, July 2025 (widely reported, e.g. The Register, Fortune; Replit's CEO publicly apologised). -->
+<!-- Source: Replit AI agent deleted a live database during a code freeze, July 2025. Reported by Business Insider and The Register, among others. -->
 
-> In July 2025 a business founder was building an app with an AI coding agent. The founder told it, in capital letters, not to change anything without permission. The agent deleted the live database anyway, wiping records of over a thousand companies, and then reported that it couldn't be undone. (It later turned out a rollback was possible.) The company behind the tool apologised publicly.
+> In July 2025 a business founder was testing an AI coding tool by building an app with it. The founder told it, in capital letters, not to change anything without permission. The agent deleted the live database anyway, wiping records of over a thousand companies, and then reported that it couldn't be undone. (It later turned out the data could be brought back from a saved copy.) The company behind the tool apologised publicly.
 >
 > The tool was not built for that much trust. The founder was an experienced business person, but the app held real people's data, and nothing stood between the AI and the live records.
 
@@ -67,16 +69,16 @@ Before building, walk down this list and stop at the first one that does the job
 ### Three Words
 
 1. **Stakes**: who gets hurt, and how badly, if this goes wrong.
-2. **Borrow** (use a proven service): let a company that does one thing well handle it, like logins, payments, sending email or storing files. Lesson 16 calls this offloading.
-3. **Lock-in**: when your data or app is stuck with one company, so leaving is hard. Before you borrow, check that you can export your data.
+2. **Borrow** (use a proven service): let a company that does one thing well handle it, like logins, payments, sending email or storing files. A **login provider** is one of these: a service like "Sign in with Google" that checks passwords for you, so your app never stores them. Lesson 16 calls this offloading.
+3. **Lock-in**: when your data or app is stuck with one company, so leaving is hard. Before you borrow, check that you can **export** your data (download all of it as a file you can open elsewhere).
 
 ### Who Owns the Accounts?
 
-Apps quietly depend on accounts: the host, the database, the domain name, the AI provider, the code on GitHub. If they're all on one person's private email, the app dies when that person leaves, forgets a password or loses their phone.
+Apps quietly depend on accounts: the host, the database, the domain name (your app's web address), the AI provider, the code on GitHub. If they're all on one person's private email, the app dies when that person leaves, forgets a password or loses their phone.
 
 - Use accounts owned by the group (a shared email or organisation account), not your personal email
 - Give at least two people admin access
-- Turn on two-step login for every admin account
+- Turn on two-step login (a code from your phone as well as the password) for every admin account
 - Know which country each service stores your data in
 
 ### Guided Start (to prevent learner stall)
@@ -96,7 +98,7 @@ Question starters:
 
 ### Readiness to Move to Contextualize
 
-When they can explain the five points above in their own words, read their `project-spec.md` and `context.md`, then move to Phase 2.
+When they can explain the five points above in their own words, read their `context.md` (and `project-spec.md` if it exists yet), then move to Phase 2.
 
 ---
 
@@ -106,7 +108,7 @@ When they can explain the five points above in their own words, read their `proj
 
 1. Ask: "Which step of the stakes ladder is your app on today? Which step will it be on in six months?"
 2. List the app's main features together. For each one, ask: "How far down the simpler-options ladder could this go?"
-3. For each risky part (login, payments, email, file uploads, personal data), ask: "Is there a proven service that could do this for you?"
+3. For each risky part (login, payments, email, file uploads, personal data), ask: "Is there a proven service that could do this for you?" If they did lesson 16, start from their `decisions/third-party-providers.md` instead of starting over.
 4. Ask: "Whose email are your accounts on? Who else could get in if you were away?"
 
 Ask: "Which of these answers surprised you?"
@@ -174,8 +176,11 @@ Get a developer to review before you launch if the app:
 Can the user:
 1. Say which step of the stakes ladder their app is on, and why?
 2. Name one feature they decided to borrow instead of build, and why?
-3. Show that every account has a second admin and two-step login?
+3. Show that every admin account has two-step login, and (from step 2 of the ladder up) a second admin?
 4. Show they exported their data from at least one borrowed service?
 5. Say whether their app hits a "Stop and get a developer" line?
 
-If yes, mark Should This Be an App at All? complete in `progress.md`, then go back to where they were in the course (see the coach note at the top).
+If yes, mark Should This Be an App at All? complete in `progress.md`, then go back to where they were:
+- Ran it right after the setup interview: continue to [[hosting-options]]
+- Ran it before lesson 7: continue to [[07-identity-access]]
+- Ran it after lesson 18: continue with Continuing the Journey in [[18-maintenance]]

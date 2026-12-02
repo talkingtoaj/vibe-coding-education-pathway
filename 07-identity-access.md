@@ -10,6 +10,8 @@
 
 ## Stage Start
 
+> **For the coach:** if they haven't done [[20-should-this-be-an-app]], offer it first. It helps them decide whether to build their own login at all, or use a login provider.
+
 Announce to the user:
 
 > "Welcome to Identity & Access. Security starts with knowing WHO is doing WHAT. Three phases:
