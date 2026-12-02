@@ -31,6 +31,7 @@ Adding or renumbering a lesson? Also update the table in `AGENTS.md` and the lis
 - Plain words and short sentences. Many learners speak English as a second language.
 - New text: no em dashes. Use a colon, a comma, or a new sentence. Older text still has them; replace them when you edit that part anyway.
 - Explain any technical word the first time a lesson uses it.
+- Keep examples secular and everyday: a sports club, a small shop, a family recipe app. No religious or ministry examples.
 
 ## Safety
 
