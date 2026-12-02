@@ -205,6 +205,8 @@ If all are true, mark Maintenance & Growth complete in `progress.md`. Celebrate.
 
 Then ask: *"Does your app call an AI model, or will it?"* If yes, go on to the first **Know Your Limits** lesson, [[19-ai-in-your-app]].
 
+Whatever the answer, if they haven't done [[20-should-this-be-an-app]] yet, offer it too.
+
 ---
 
 ## Continuing the Journey

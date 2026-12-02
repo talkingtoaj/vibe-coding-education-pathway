@@ -195,6 +195,7 @@ Current stage: Setup / Interview complete
 
 ## Know Your Limits (only the ones that fit your app)
 - [ ] AI Inside Your App (only if your app calls an AI model)
+- [ ] Should This Be an App at All?
 
 ## Current Project Status
 - Project name: [FILL IN]

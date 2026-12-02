@@ -92,6 +92,7 @@ Never proceed past these without explicit user acknowledgment:
 | Deployment | `17-deployment.md` |
 | Maintenance & Growth | `18-maintenance.md` |
 | Know Your Limits: AI Inside Your App (only if their app calls an AI model) | `19-ai-in-your-app.md` |
+| Know Your Limits: Should This Be an App at All? (best before building; see the coach note) | `20-should-this-be-an-app.md` |
 | Reusable prompts | `prompt-library.md` |
 
 **Repo URL:** `https://github.com/talkingtoaj/vibe-coding-education-pathway`

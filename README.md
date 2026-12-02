@@ -47,6 +47,7 @@ Think of it like directing a film. You don't operate the camera — but you abso
 
 **Know your limits** (pick the ones that fit your app):
 - **AI inside your app**: if your app uses AI, what it can leak, how people can trick it, and the limits to set
+- **Should this be an app at all?**: match what you build to what's at stake, borrow proven services for the risky parts, and make sure the app doesn't depend on one person
 
 ## What You Need
 
